@@ -1,0 +1,10 @@
+/* Font đóng gói kèm trang (giấy phép OFL). Mỗi font: latin + latin-ext + vietnamese. */
+@import '@fontsource/great-vibes/latin-400.css';
+@import '@fontsource/great-vibes/latin-ext-400.css';
+@import '@fontsource/great-vibes/vietnamese-400.css';
+@import '@fontsource/itim/latin-400.css';
+@import '@fontsource/itim/latin-ext-400.css';
+@import '@fontsource/itim/vietnamese-400.css';
+@import '@fontsource/borel/latin-400.css';
+@import '@fontsource/borel/latin-ext-400.css';
+@import '@fontsource/borel/vietnamese-400.css';
