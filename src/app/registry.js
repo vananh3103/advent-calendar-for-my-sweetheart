@@ -1,4 +1,6 @@
 import { createStartScene } from '../scenes/start.js';
+import { createSkyScene } from '../scenes/sky.js';
+import { createIntroScene } from '../scenes/intro.js';
 import { h } from '../ui/dom.js';
 
 // Màn tạm, được thay bằng màn thật ở các task sau.
@@ -10,5 +12,8 @@ const placeholder = (name) => () => ({
 
 export const SCENES = {
   start: createStartScene,
-  sky: placeholder('sky'),
+  sky: createSkyScene,
+  intro: createIntroScene,
+  envelope: placeholder('envelope'),
+  tree: placeholder('tree'),
 };
