@@ -325,3 +325,97 @@
   color: #fff;
   opacity: .55;
 }
+.box[data-opened="true"] { background: linear-gradient(rgba(255, 255, 255, .15), rgba(255, 255, 255, .15)), var(--fill); }
+.box-star[data-opened="true"] { background: none; }
+
+/* ---------- Màn 7: mở hộp, tờ quà ---------- */
+.gift-overlay { position: absolute; inset: 0; z-index: 40; }
+.gift-backdrop { position: absolute; inset: 0; background: rgba(8, 26, 15, .66); }
+.box-fly {
+  position: absolute;
+  margin: 0;
+  border: 3px solid #fff;
+  border-radius: 14px;
+  background: var(--fill);
+  transform-origin: 50% 50%;
+}
+.box-fly.box-round { border-radius: 50%; }
+.box-fly.box-star { border: 0; background: none; }
+.box-fly::after { display: none; }
+.box-lid {
+  position: absolute;
+  left: -6%; right: -6%; top: -4px;
+  height: 26%;
+  border: 3px solid #fff;
+  border-radius: 10px 10px 6px 6px;
+  background: linear-gradient(90deg, transparent 44%, var(--red) 44% 56%, transparent 56%), var(--fill);
+}
+.box-fly.box-star .box-lid, .box-fly.box-round .box-lid { display: none; }
+.gift-note {
+  position: absolute;
+  left: 50%; top: 46%;
+  width: min(88cqw, 400px, calc(68cqh * var(--aspect)));
+  aspect-ratio: var(--aspect);
+}
+.gift-paper {
+  display: block;
+  width: 100%; height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .45);
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.gift-text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #5a2a22;
+  overflow: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.gift-text::-webkit-scrollbar { display: none; }
+.gift-label {
+  margin: auto 0 6px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: .04em;
+  color: #b23a3f;
+}
+.gift-body {
+  margin: 0 0 auto;
+  font-family: var(--font-gift);
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.gift-close {
+  position: absolute;
+  top: -14px; right: -12px;
+  width: 44px; height: 44px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  display: grid; place-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+  cursor: pointer;
+}
+
+/* ---------- Màn kết ---------- */
+.scene-finale { gap: 20px; }
+.finale-sub { margin: 0; font-size: 18px; color: #ffe9b8; }
+.finale-text {
+  margin: 0;
+  font-size: clamp(40px, 12cqw, 56px);
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 220, 150, .6);
+  overflow-wrap: anywhere;
+}
+.finale-back { font-size: 28px; }

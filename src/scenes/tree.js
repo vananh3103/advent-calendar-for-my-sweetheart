@@ -4,6 +4,7 @@ import { h, svgEl } from '../ui/dom.js';
 import { ROWS } from '../tree/layout.js';
 import { ILLUSTRATIONS } from '../art/illustrations.js';
 import { MUSIC_CREDIT } from '../audio/credit.js';
+import { openBox } from '../tree/box-open.js';
 
 const SILHOUETTE = `<svg class="tree-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
   <path d="M50 0 L99 100 H1 Z" fill="#174a2d"/>
@@ -43,6 +44,9 @@ export function createTreeScene(ctx) {
     h('p', { class: 'music-credit' }, MUSIC_CREDIT),
   ]);
 
+  ctx.boxBusy = false;
+  ctx.openBox = (n, btn) => openBox(n, ctx, { host: el, btn });
+
   return {
     el,
     boxes: boxEls,
@@ -55,6 +59,7 @@ export function createTreeScene(ctx) {
         .to(order, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)', stagger: 0.035 }, '-=0.2');
     },
     leave() {
+      ctx.openBox = null;
       return gsap.to(el, { opacity: 0, duration: 0.6 }).then(() => {});
     },
   };
