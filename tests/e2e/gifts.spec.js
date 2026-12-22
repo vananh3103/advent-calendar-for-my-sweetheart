@@ -126,6 +126,7 @@ test('ảnh: tờ quà', async ({ page }, info) => {
 
 test('chạm nền tối khi hộp còn đang bay lên thì không đóng tờ note', async ({ page }) => {
   await toTree(page);
+  await page.evaluate(() => window.__app.setSpeed(1)); // hiệu ứng mở chạy tốc độ thật để chắc chắn chạm lúc đang bay
   await page.locator('button.box[data-n="7"]').click();
   const busyAtTap = await page.evaluate(() => {
     const b = document.querySelector('.gift-backdrop');
