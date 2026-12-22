@@ -1,3 +1,73 @@
+:root {
+  --night-1: #0c1733;
+  --night-2: #1d2c5a;
+  --night-3: #2d3f73;
+  --red: #d8323c;
+  --red-deep: #8f1f26;
+  --green: #1e5a38;
+  --green-2: #2e7d4f;
+  --gold: #f4c542;
+  --cream: #fbf3e6;
+  --ink: #3b2a26;
+  --font-script: 'Great Vibes', cursive;
+  --font-letter: 'Itim', system-ui, sans-serif;
+  --font-gift: 'Borel', cursive;
+  --font-ui: 'Itim', system-ui, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--night-1); }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: var(--font-ui);
+  color: #fff;
+}
+button { font: inherit; color: inherit; -webkit-appearance: none; appearance: none; }
+[hidden] { display: none !important; }
+
+.font-script { font-family: var(--font-script); font-weight: 400; }
+
+/* Khung trang: cao đúng phần nhìn thấy, rộng tối đa như điện thoại khi xem trên máy tính. */
+.stage {
+  position: fixed;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: 430px;
+  transform: translateX(-50%);
+  height: calc(var(--vh, 1vh) * 100);
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(var(--night-1), var(--night-2) 70%, var(--night-3));
+  container-type: inline-size;
+}
+@media (min-width: 500px) {
+  body { background: radial-gradient(circle at 50% 30%, #18244a, #070d1f); }
+  .stage { box-shadow: 0 0 60px rgba(0, 0, 0, .6); }
+}
+
+.sky-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.scene-layer { position: absolute; inset: 0; }
+
+.music-btn {
+  position: absolute;
+  z-index: 50;
+  top: calc(var(--safe-top) + 12px);
+  right: 12px;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  background: rgba(12, 23, 51, .55);
+  color: #ffe9b8;
+  display: grid; place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+.music-btn svg { width: 22px; height: 22px; }
+.music-btn.off { color: rgba(255, 255, 255, .7); }

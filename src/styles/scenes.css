@@ -1,0 +1,48 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--safe-top) + 16px) 20px calc(var(--safe-bottom) + 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ---------- Màn bắt đầu ---------- */
+.scene-start { cursor: pointer; }
+.loading-dots { display: flex; gap: 10px; }
+.loading-dots i {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #ffe9b8;
+  box-shadow: 0 0 10px rgba(255, 220, 150, .9);
+  animation: dot 1.2s ease-in-out infinite;
+}
+.loading-dots i:nth-child(2) { animation-delay: .2s; }
+.loading-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes dot { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+
+.start-content { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.start-title {
+  margin: 0;
+  font-size: clamp(44px, 13cqw, 60px);
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 236, 190, .9), 0 0 22px rgba(255, 210, 140, .55);
+}
+.start-sound { margin: 0; font-size: 15px; color: #ffe9b8; opacity: .85; }
+.inapp-hint {
+  position: absolute;
+  left: 16px; right: 16px;
+  bottom: calc(var(--safe-bottom) + 18px);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .22);
+  font-size: 14px;
+  line-height: 1.4;
+  color: #fff;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.inapp-hint span { opacity: .75; font-size: 12.5px; }
