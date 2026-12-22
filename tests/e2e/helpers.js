@@ -45,3 +45,14 @@ export async function startApp(page, { content = sampleContent(), query = '' } =
   await page.getByText('Chạm để mở quà').waitFor({ state: 'visible' });
   await page.locator('.scene-start').click({ position: { x: 200, y: 300 } });
 }
+
+/** Đi thẳng tới cây thông qua nút bỏ qua (giả lập đã xem phần đầu). */
+export async function toTree(page, opts = {}) {
+  await page.addInitScript(() => localStorage.setItem('advent.v1.seenIntro', '1'));
+  await startApp(page, opts);
+  await waitScene(page, 'sky');
+  await page.getByRole('button', { name: 'Bỏ qua, đến cây thông' }).click();
+  await waitScene(page, 'tree');
+  await page.waitForFunction(() => document.querySelectorAll('.scene').length === 1);
+  await page.waitForTimeout(400);
+}
