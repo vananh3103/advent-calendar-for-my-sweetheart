@@ -165,9 +165,10 @@ export function createSky(canvas, { speed = 1 } = {}) {
   window.addEventListener('resize', onResize);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) running = false;
-    else if (!running && started) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    else if (!running && started && !paused) { running = true; last = performance.now(); requestAnimationFrame(frame); }
   });
   let started = false;
+  let paused = false;
 
   return {
     start() {
@@ -177,6 +178,13 @@ export function createSky(canvas, { speed = 1 } = {}) {
       last = performance.now();
       requestAnimationFrame(frame);
     },
+    /** Ngừng vẽ khi màn phía trên che kín nền trời (tiết kiệm pin). */
+    pause() { paused = true; running = false; },
+    resume() {
+      paused = false;
+      if (started && !running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    },
+    get running() { return running; },
     setDensity(d) { density = Math.max(0, Math.min(1, d)); syncFlakes(); },
     setStarAlpha(a) { starAlpha = a; },
     shootingStars(count = 3) {

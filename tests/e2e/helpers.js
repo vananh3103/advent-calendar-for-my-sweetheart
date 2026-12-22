@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { encodeContent, normalizeContent } from '../../src/content/codec.js';
 
 export const MESSENGER_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/MessengerForiOS;FBAV/480.0.0.40.108;FBBV/123;FBDV/iPhone12,1;FBMD/iPhone;FBSN/iOS;FBSV/18.2;FBSS/2;FBCR/;FBID/phone;FBLC/vi_VN;FBOP/5]';
@@ -55,4 +56,10 @@ export async function toTree(page, opts = {}) {
   await waitScene(page, 'tree');
   await page.waitForFunction(() => document.querySelectorAll('.scene').length === 1);
   await page.waitForTimeout(400);
+}
+
+/** Mật khẩu trang soạn: không nằm trong repo; đọc từ EDITOR_PASS hoặc file ngoài repo. */
+export function editorPass() {
+  if (process.env.EDITOR_PASS) return process.env.EDITOR_PASS;
+  try { return readFileSync(new URL('../../../noi-dung-rieng/editor-pass.txt', import.meta.url), 'utf8').trim(); } catch { return ''; }
 }

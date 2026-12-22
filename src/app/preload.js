@@ -4,4 +4,6 @@ import sealLeft from '../assets/seal-left.png';
 import sealRight from '../assets/seal-right.png';
 import sealMask from '../assets/seal-mask.png';
 
-export const PRELOAD_IMAGES = [letterPaper, seal, sealLeft, sealRight, sealMask];
+import { NOTES } from '../tree/notes.js';
+
+export const PRELOAD_IMAGES = [letterPaper, seal, sealLeft, sealRight, sealMask, ...NOTES.map((n) => n.src)];

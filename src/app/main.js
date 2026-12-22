@@ -55,6 +55,7 @@ const ctx = {
 ctx.chrome = createChrome(stage, music);
 
 const contentReady = loadContent({ preview }).then((c) => { ctx.content = c; });
+ctx.contentReady = contentReady;
 ctx.assetsReady = Promise.all([contentReady, loadFonts(), ...PRELOAD_IMAGES.map(preloadImage), music.ready]);
 
 function setReduced() {

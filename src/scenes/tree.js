@@ -57,9 +57,11 @@ export function createTreeScene(ctx) {
       await gsap.timeline()
         .to(el, { opacity: 1, duration: 0.6, ease: 'power1.out' })
         .to(order, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)', stagger: 0.035 }, '-=0.2');
+      ctx.sky.pause?.();
     },
     leave() {
       ctx.openBox = null;
+      ctx.sky.resume?.();
       return gsap.to(el, { opacity: 0, duration: 0.6 }).then(() => {});
     },
   };

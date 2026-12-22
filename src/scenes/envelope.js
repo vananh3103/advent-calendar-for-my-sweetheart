@@ -1,11 +1,12 @@
 // Màn 4: phong thư có dấu sáp. Chạm dấu sáp:
 //   1. dấu sáp rung nhẹ, nứt đôi, hai nửa rơi
-//   2. nắp trên lật lên (3D; chế độ giảm hiệu ứng thì chỉ mờ đi)
+//   2. nắp trên lật lên (co giãn 2D; chế độ giảm hiệu ứng thì chỉ mờ đi)
 //   3. tờ thư (đang gấp đôi) trượt lên khỏi bao
 //   4. tờ thư bay ra giữa màn hình, nửa dưới mở nếp gấp
 //   5. sang màn "letter" (tờ thư ở đúng chỗ đó, nên chuyển màn không giật)
 import { gsap } from 'gsap';
 import { h, svgEl } from '../ui/dom.js';
+import { skipButton } from './skip.js';
 import { envelopeLayers, SEAL_AT, ENV_VIEW, FLAP_HINGE_Y, FLAP_INSIDE } from '../art/envelope.js';
 import sealUrl from '../assets/seal.png';
 import sealLeftUrl from '../assets/seal-left.png';
@@ -45,7 +46,7 @@ export function createEnvelopeScene(ctx) {
   const fold = h('div', { class: 'letter-size letter-fold' }, [foldBottom, foldTop, crease]);
   const overlay = h('div', { class: 'letter-overlay' }, [fold]);
 
-  const el = h('section', {}, [group, overlay]);
+  const el = h('section', {}, [group, overlay, skipButton(ctx)]);
   let opened = false;
   let alive = true;
   let intro;

@@ -97,15 +97,34 @@ function scheduleSave() {
 // ---------- mật khẩu ----------
 const passInput = h('input', { type: 'password', id: 'ed-pass', class: 'pass-input', inputmode: 'numeric', autocomplete: 'off' });
 const passMsg = h('p', { class: 'ed-pass-msg', 'aria-live': 'polite' }, '');
+const say = (text, kind) => { passMsg.textContent = text; passMsg.className = 'ed-pass-msg ' + kind; };
+const isBlank = (c) => !c.intro.length && !c.letter.greeting && !c.letter.body && !c.letter.signature
+  && c.gifts.every((g) => !g) && !c.finale;
+
 async function unlock() {
-  const ok = (await sha256Hex(passInput.value + 'advent-salt')) === EDITOR_PASS_HASH;
-  if (!ok) { passMsg.textContent = 'Sai mật khẩu'; passMsg.className = 'ed-pass-msg err'; return; }
-  const c = await loadContent({ preview: false });
-  fill(c);
-  saveNow();
+  let ok;
+  try {
+    if (!globalThis.crypto?.subtle) throw new Error('no subtle');
+    ok = (await sha256Hex(passInput.value + 'advent-salt')) === EDITOR_PASS_HASH;
+  } catch {
+    say('Trang soạn cần mở bằng link https (link GitHub), không dùng link wifi.', 'err');
+    return;
+  }
+  if (!ok) { say('Sai mật khẩu', 'err'); return; }
   passInput.value = '';
-  passMsg.textContent = 'Đã tải nội dung đang có trên trang quà';
-  passMsg.className = 'ed-pass-msg ok';
+  const published = await loadContent({ preview: false });
+  const current = collect();
+  if (isBlank(published)) { say('Trang quà chưa có nội dung, giữ nguyên bản nháp', 'ok'); return; }
+  if (!isBlank(current) && JSON.stringify(current) !== JSON.stringify(published)) {
+    try { localStorage.setItem(DRAFT_KEY + '.bak', JSON.stringify(current)); } catch { /* bỏ qua */ }
+    if (!window.confirm('Thay bản nháp trên máy bằng nội dung đang có trên trang quà?\n(Bản nháp cũ được lưu dự phòng.)')) {
+      say('Đã giữ nguyên bản nháp', 'ok');
+      return;
+    }
+  }
+  fill(published);
+  saveNow();
+  say('Đã tải nội dung đang có trên trang quà', 'ok');
 }
 const passBox = h('section', { class: 'ed-card ed-pass' }, [
   h('label', { for: 'ed-pass' }, 'Mật khẩu'),

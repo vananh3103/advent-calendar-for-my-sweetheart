@@ -18,7 +18,14 @@ export function createLetterScene(ctx) {
     onclick: () => ctx.go('tree'),
   }, 'Mở quà');
   const text = h('div', { class: 'letter-text' }, [greeting, body, signature, h('div', { class: 'letter-actions' }, [openBtn])]);
-  const paper = h('div', { class: 'letter-size letter' }, [text]);
+  const more = h('span', { class: 'letter-more', 'aria-hidden': 'true' }, '↓');
+  const paper = h('div', { class: 'letter-size letter' }, [text, more]);
+  const updateMore = () => {
+    const has = text.scrollHeight - text.scrollTop - text.clientHeight > 4;
+    text.classList.toggle('has-more', has);
+    paper.classList.toggle('has-more', has);
+  };
+  text.addEventListener('scroll', updateMore, { passive: true });
   const el = h('section', {}, [paper]);
   let tl;
 
@@ -33,6 +40,7 @@ export function createLetterScene(ctx) {
       if (!handoff) tl.from(paper, { opacity: 0, y: 24, scale: 0.97, duration: 0.8, ease: 'power2.out' });
       tl.to([greeting, body, signature], { opacity: 1, y: 0, duration: 0.9, stagger: 0.35, ease: 'power2.out' })
         .to(openBtn, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', pointerEvents: 'auto' }, '-=0.2');
+      requestAnimationFrame(updateMore);
       if (!handoff) await new Promise((r) => gsap.delayedCall(0.8, r));
     },
     leave() {
