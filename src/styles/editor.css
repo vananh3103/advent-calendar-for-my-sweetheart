@@ -1,0 +1,135 @@
+/* Trang soạn: sáng, chữ to, nút lớn, hợp với ngón tay. */
+html, body {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fbf5ec;
+  color: var(--ink);
+}
+body {
+  -webkit-user-select: text;
+  user-select: text;
+  font-size: 17px;
+}
+#editor {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + 12px) 10px calc(var(--safe-bottom) + 110px);
+}
+.ed-header { text-align: center; padding: 6px 0 4px; }
+.ed-header h1 { margin: 0; font-size: 42px; color: var(--red-deep); line-height: 1.2; }
+.ed-guide {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff1d6;
+  color: #7a4a12;
+  font-size: 16px;
+}
+.ed-card {
+  margin: 14px 0;
+  padding: 14px 6px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(80, 40, 20, .08);
+}
+.ed-card h2 { margin: 0 4px 4px; font-size: 22px; color: var(--green); font-weight: 400; }
+.ed-help { margin: 0 4px 10px; font-size: 14px; color: #8a7466; }
+.ed-label { display: block; margin: 10px 0 0; font-size: 15px; color: #6d5446; padding-left: 4px; }
+.ed-label > input, .ed-label > textarea { margin-left: -4px; margin-top: 4px; }
+.ed-pass label { display: block; margin: 0 4px 2px; font-size: 22px; color: var(--green); }
+
+#editor input, #editor textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 12px 12px;
+  border: 1.5px solid #e4d6c6;
+  border-radius: 12px;
+  background: #fffdf9;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#editor textarea { resize: vertical; min-height: 64px; }
+#editor input:focus, #editor textarea:focus { outline: none; border-color: var(--green-2); box-shadow: 0 0 0 3px rgba(46, 125, 79, .18); }
+#editor textarea.ed-gift { font-family: var(--font-gift); font-size: 16px; line-height: 1.6; }
+
+.ed-intro-row { position: relative; }
+.ed-intro-row input { padding-right: 50px !important; }
+.ed-del {
+  position: absolute;
+  right: 2px; top: 50%;
+  transform: translateY(-50%);
+  margin-top: 3px;
+  width: 44px; height: 44px;
+  border: 0;
+  background: none;
+  color: #b23a3f;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.ed-gift-card { margin: 12px 0 0; }
+.ed-gift-head { display: flex; align-items: center; gap: 8px; padding-left: 4px; }
+.ed-gift-icon {
+  width: 34px; height: 34px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--green);
+}
+.ed-gift-icon svg { width: 100%; height: 100%; display: block; }
+.ed-gift-num { font-size: 16px; color: #6d5446; }
+
+.ed-btn {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--red-deep);
+}
+.ed-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--red-deep); }
+.ed-btn-ghost { background: #fff; color: var(--green); border: 1.5px solid var(--green-2); box-shadow: none; }
+.ed-pass .ed-btn, .ed-card > .ed-btn-ghost { margin-top: 10px; width: 100%; }
+.ed-pass-msg { margin: 8px 4px 0; font-size: 15px; min-height: 1em; }
+.ed-pass-msg.err { color: #c0262f; }
+.ed-pass-msg.ok { color: var(--green-2); }
+
+.ed-status { margin: 0 4px; font-size: 13px; color: #9a8577; text-align: center; }
+.ed-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px calc(var(--safe-bottom) + 10px);
+  background: rgba(251, 245, 236, .97);
+  border-top: 1px solid #eadccb;
+}
+.ed-bar .ed-btn { flex: 1; min-height: 52px; }
+.ed-toast {
+  position: fixed;
+  left: 50%; bottom: calc(var(--safe-bottom) + 84px);
+  z-index: 11;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #2b3a2f;
+  color: #fff;
+  font-size: 15px;
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  white-space: nowrap;
+}
+.ed-toast.show { opacity: 1; transform: translate(-50%, 0); }
+#editor textarea.copy-fallback { font-family: ui-monospace, monospace; font-size: 13px; }
