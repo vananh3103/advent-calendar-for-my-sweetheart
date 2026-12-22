@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; -webkit-appearance: none; appearance: no
   height: 100dvh;
   overflow: hidden;
   background: linear-gradient(var(--night-1), var(--night-2) 70%, var(--night-3));
-  container-type: inline-size;
+  container-type: size;
 }
 @media (min-width: 500px) {
   body { background: radial-gradient(circle at 50% 30%, #18244a, #070d1f); }

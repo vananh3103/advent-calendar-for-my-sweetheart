@@ -74,6 +74,7 @@ if (test) {
     get sceneLog() { return [...mgr.log]; },
     get reduced() { return ctx.reduced; },
     music, store, ctx,
+    setSpeed(s) { gsap.globalTimeline.timeScale(s); },
   };
 }
 

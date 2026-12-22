@@ -89,3 +89,138 @@
   overflow-wrap: anywhere;
 }
 .intro-next { margin-top: 34px; }
+
+/* ---------- Phong thư ---------- */
+.env-group { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.env-title {
+  margin: 0;
+  font-size: clamp(34px, 10cqw, 46px);
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 236, 190, .85), 0 0 20px rgba(255, 210, 140, .45);
+}
+.env-hint { margin: 0; font-size: 15px; color: #ffe9b8; opacity: .9; }
+.env-float { animation: envFloat 5s ease-in-out infinite; }
+@keyframes envFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.envelope {
+  position: relative;
+  width: min(90cqw, 400px);
+  aspect-ratio: 340 / 230;
+  cursor: pointer;
+}
+/* Bóng dưới bao thư: một lớp tĩnh, không dùng filter (nhẹ cho iPhone). */
+.env-shadow {
+  position: absolute; z-index: 0;
+  left: 4%; right: 4%; top: 14%; bottom: -10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .4), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+.env-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.env-back { z-index: 1; }
+.env-flap-wrap { position: absolute; inset: 0; z-index: 5; }
+.env-flap-wrap.open { z-index: 2; }
+.env-flap-wrap svg { display: block; width: 100%; height: 100%; }
+.env-letter {
+  position: absolute; z-index: 3;
+  left: 13%; width: 74%; top: 9.5%; height: 82%;
+  background: url('../assets/letter-paper.webp') top / 100% 200% no-repeat;
+  border-radius: 2px;
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, .12);
+}
+.env-front { z-index: 4; }
+.seal-btn {
+  position: absolute; z-index: 6;
+  padding: 0; border: 0; background: none;
+  cursor: pointer;
+}
+.seal-art { position: absolute; inset: 0; animation: sealPulse 2.6s ease-in-out infinite; }
+.seal-art.still { animation: none; }
+@keyframes sealPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.seal-img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.seal-shine {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: url('../assets/seal-mask.png');
+  mask-image: url('../assets/seal-mask.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.seal-shine-bar {
+  position: absolute; top: -10%; bottom: -10%; left: 0; width: 45%;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 15%, rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, 0) 85%);
+  transform: translateX(-130%);
+  animation: sealShine 3.4s ease-in-out infinite;
+}
+@keyframes sealShine { 0% { transform: translateX(-130%); } 45%, 100% { transform: translateX(260%); } }
+
+/* Tờ thư gấp đôi bay ra rồi mở. Cùng kích thước với tờ thư ở màn đọc thư. */
+.letter-overlay {
+  position: absolute; inset: 0; z-index: 10; pointer-events: none;
+  padding: calc(var(--safe-top) + 16px) 20px calc(var(--safe-bottom) + 16px);
+  display: flex; align-items: center; justify-content: center;
+}
+.letter-fold { position: relative; }
+.fold-half {
+  position: absolute; left: 0; right: 0; height: 50%;
+  background: url('../assets/letter-paper.webp') no-repeat;
+  background-size: 100% 200%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.fold-top { top: 0; z-index: 2; background-position: top; border-radius: 4px 4px 0 0; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.fold-bottom { top: 50%; z-index: 1; background-position: bottom; border-radius: 0 0 4px 4px; box-shadow: 0 18px 40px rgba(0, 0, 0, .4); }
+.fold-crease {
+  position: absolute; z-index: 3; left: 0; right: 0; top: calc(50% - 3px); height: 6px;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(90, 60, 30, .18) 50%, rgba(255, 255, 255, .25) 51%, rgba(0, 0, 0, 0));
+}
+
+/* ---------- Đọc thư ---------- */
+.letter-size {
+  width: min(92cqw, calc((100cqh - var(--safe-top) - var(--safe-bottom) - 40px) * 2 / 3));
+  aspect-ratio: 2 / 3;
+  flex: none;
+}
+.letter {
+  position: relative;
+  background: url('../assets/letter-paper.webp') center / 100% 100% no-repeat;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
+}
+.letter-text {
+  position: absolute;
+  left: 17%; right: 14%; top: 26%; bottom: 21%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  text-align: left;
+  color: var(--ink);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.letter-text::-webkit-scrollbar { display: none; }
+.letter-greeting {
+  margin: 0 0 6px;
+  font-family: var(--font-script);
+  font-size: clamp(25px, 7.6cqw, 33px);
+  line-height: 1.15;
+  color: #9b2730;
+}
+.letter-body {
+  margin: 0;
+  font-family: var(--font-letter);
+  font-size: clamp(15px, 4.4cqw, 18.5px);
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.letter-signature {
+  margin: 10px 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(23px, 7cqw, 30px);
+  line-height: 1.2;
+  text-align: right;
+  color: #9b2730;
+}
+.letter-actions { display: flex; justify-content: center; padding: 16px 0 8px; }
+.letter-open { font-size: 28px; padding: 6px 30px 8px; min-height: 48px; }
