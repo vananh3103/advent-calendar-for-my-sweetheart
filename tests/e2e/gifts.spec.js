@@ -123,3 +123,18 @@ test('ảnh: tờ quà', async ({ page }, info) => {
     await closeNote(page);
   }
 });
+
+test('chạm nền tối khi hộp còn đang bay lên thì không đóng tờ note', async ({ page }) => {
+  await toTree(page);
+  await page.locator('button.box[data-n="7"]').click();
+  const busyAtTap = await page.evaluate(() => {
+    const b = document.querySelector('.gift-backdrop');
+    const busy = window.__app.ctx.boxBusy;
+    b.click();
+    return busy;
+  });
+  expect(busyAtTap).toBe(true);
+  await page.waitForFunction(() => !window.__app.ctx.boxBusy);
+  await expect(note(page)).toHaveCount(1);
+  await expect(note(page).locator('.gift-label')).toHaveText('Ô số 7');
+});

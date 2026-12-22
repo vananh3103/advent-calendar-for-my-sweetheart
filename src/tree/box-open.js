@@ -63,9 +63,10 @@ export async function openBox(n, ctx, { host, btn }) {
       { y: 0, scale: 1, rotation: tilt, opacity: 1, duration: 0.55, ease: 'back.out(1.4)' }, '<0.1')
     .to(fly, { opacity: 0, scale: 1.6, duration: 0.3 }, '<0.15');
 
+  let ready = false; // chỉ cho đóng khi tờ note đã mở xong
   let closing = false;
   async function close() {
-    if (closing) return;
+    if (!ready || closing) return;
     closing = true;
     ctx.boxBusy = true;
     await new Promise((res) => { tl.eventCallback('onReverseComplete', res); tl.timeScale(1.3).reverse(); });
@@ -85,5 +86,6 @@ export async function openBox(n, ctx, { host, btn }) {
   backdrop.addEventListener('click', close);
 
   await new Promise((res) => { tl.eventCallback('onComplete', res); tl.play(); });
+  ready = true;
   ctx.boxBusy = false;
 }
