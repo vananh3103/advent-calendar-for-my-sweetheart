@@ -35,7 +35,7 @@ export function createEnvelopeScene(ctx) {
 
   const shadow = h('div', { class: 'env-shadow', 'aria-hidden': 'true' });
   const envelope = h('div', { class: 'envelope', onclick: open }, [shadow, back, flapWrap, card, front, sealBtn]);
-  const title = h('p', { class: 'env-title font-script' }, 'Có một lá thư cho cậu');
+  const title = h('p', { class: 'env-title font-script' }, 'Có một lá thư cho Honey');
   const hint = h('p', { class: 'env-hint' }, 'Chạm vào dấu sáp để mở thư nhé');
   const group = h('div', { class: 'env-group' }, [title, h('div', { class: 'env-float' }, [envelope]), hint]);
 

@@ -96,6 +96,7 @@ test('mở đủ 24 ô thì sang màn kết có câu chúc và nút quay lại c
   await closeNote(page);
   await waitScene(page, 'finale');
   await expect(page.getByText(c.finale)).toBeVisible();
+  await expect(page.locator('.finale-sub')).toHaveText('Honey đã mở hết 24 món quà rồi!');
   await page.getByRole('button', { name: 'Về cây thông' }).click();
   await waitScene(page, 'tree');
 });

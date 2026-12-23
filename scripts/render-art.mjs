@@ -60,7 +60,7 @@ const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     <g fill="#f4c542"><circle cx="30" cy="110" r="9"/><circle cx="-55" cy="215" r="10"/><circle cx="10" cy="300" r="10"/></g>
     <g fill="#fff"><circle cx="-10" cy="160" r="7"/><circle cx="105" cy="255" r="7"/><circle cx="-120" cy="330" r="7"/></g>
   </g></svg>
-<h1>Một món quà nhỏ<br>cho cậu 🎄</h1><p>Chạm để mở nhé</p></body></html>`;
+<h1>Một món quà nhỏ<br>cho Honey 🎄</h1><p>Chạm để mở nhé</p></body></html>`;
 const ogFile = join(tmp, 'og.html');
 writeFileSync(ogFile, ogHtml, 'utf8');
 await page.setViewportSize({ width: 1200, height: 630 });

@@ -7,7 +7,8 @@ const URL_BASE = 'https://vananh3103.github.io/advent-calendar-for-my-sweetheart
 test('thẻ xem trước khi gửi link trung tính, đủ og và twitter', async ({ page }) => {
   await page.goto('./');
   const meta = (sel) => page.locator(sel).getAttribute('content');
-  expect(await meta('meta[property="og:title"]')).toBe('Một món quà nhỏ cho cậu 🎄');
+  await expect(page).toHaveTitle('Một món quà nhỏ cho Honey 🎄');
+  expect(await meta('meta[property="og:title"]')).toBe('Một món quà nhỏ cho Honey 🎄');
   expect(await meta('meta[property="og:description"]')).toBe('Chạm để mở nhé');
   expect(await meta('meta[property="og:image"]')).toBe(URL_BASE + 'og.png');
   expect(await meta('meta[property="og:type"]')).toBe('website');

@@ -23,6 +23,11 @@ async function toLetter(page, content) {
   await page.waitForFunction(() => document.querySelectorAll('.scene').length === 1);
 }
 
+test('phong thư gọi người nhận là Honey', async ({ page }) => {
+  await toEnvelope(page);
+  await expect(page.locator('.env-title')).toHaveText('Có một lá thư cho Honey');
+});
+
 test('dấu sáp có dải sáng tráng gương đang chạy', async ({ page }) => {
   await toEnvelope(page);
   const running = await page.evaluate(() => document.querySelector('.seal-shine')

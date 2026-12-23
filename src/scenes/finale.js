@@ -5,7 +5,7 @@ import { h } from '../ui/dom.js';
 export const DEFAULT_FINALE = 'Giáng sinh vui vẻ nhé! ♡';
 
 export function createFinaleScene(ctx) {
-  const title = h('p', { class: 'finale-sub' }, 'Cậu đã mở hết 24 món quà rồi!');
+  const title = h('p', { class: 'finale-sub' }, 'Honey đã mở hết 24 món quà rồi!');
   const msg = h('p', { class: 'finale-text font-script' }, ctx.content.finale || DEFAULT_FINALE);
   const back = h('button', {
     class: 'finale-back pill font-script', type: 'button',
