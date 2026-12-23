@@ -48,7 +48,8 @@ const loadFonts = () => Promise.all(['Great Vibes', 'Itim', 'Borel'].map((f) =>
 const ctx = {
   content: normalizeContent(null),
   store, music, sky, preview, test, wait,
-  reduced: prefersReducedMotion(),
+  reduced: prefersReducedMotion(), // người dùng bật "Giảm chuyển động": hiệu ứng nhẹ nhàng hơn
+  lowPower: false,                  // máy chạy chậm: chỉ giảm tuyết và hạt sáng
   loadTimeoutMs: test ? 2500 * SPEED : 8000,
   stage,
 };
@@ -58,13 +59,17 @@ const contentReady = loadContent({ preview }).then((c) => { ctx.content = c; });
 ctx.contentReady = contentReady;
 ctx.assetsReady = Promise.all([contentReady, loadFonts(), ...PRELOAD_IMAGES.map(preloadImage), music.ready]);
 
-function setReduced() {
-  ctx.reduced = true;
+function setLowPower() {
+  if (ctx.lowPower) return;
+  ctx.lowPower = true;
+  document.documentElement.classList.add('low-power');
+  sky.setDensity(0.35);
+}
+if (ctx.reduced) {
   document.documentElement.classList.add('reduced');
   sky.setDensity(0.35);
 }
-if (ctx.reduced) setReduced();
-else createPerfMonitor(() => setReduced());
+createPerfMonitor(() => setLowPower());
 
 const mgr = createSceneManager(layer, ctx, SCENES);
 ctx.go = (name) => mgr.go(name);
@@ -76,6 +81,7 @@ if (test) {
     get reduced() { return ctx.reduced; },
     music, store, ctx,
     setSpeed(s) { gsap.globalTimeline.timeScale(s); },
+    simulateSlow: () => setLowPower(),
   };
 }
 

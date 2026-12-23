@@ -185,6 +185,7 @@ export function createSky(canvas, { speed = 1 } = {}) {
       if (started && !running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     },
     get running() { return running; },
+    get density() { return density; },
     setDensity(d) { density = Math.max(0, Math.min(1, d)); syncFlakes(); },
     setStarAlpha(a) { starAlpha = a; },
     shootingStars(count = 3) {

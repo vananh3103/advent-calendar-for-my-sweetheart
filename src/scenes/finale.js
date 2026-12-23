@@ -13,13 +13,16 @@ export function createFinaleScene(ctx) {
   }, 'Về cây thông');
   const el = h('section', {}, [title, msg, back]);
   const timers = [];
+  let prevDensity = null;
+  const light = () => ctx.lowPower || ctx.reduced;
 
   return {
     el,
     async enter() {
-      ctx.sky.setDensity?.(1);
-      ctx.sky.celebrate?.(160);
-      timers.push(setTimeout(() => ctx.sky.celebrate?.(120), ctx.test ? 60 : 1200));
+      prevDensity = ctx.sky.density ?? 1;
+      ctx.sky.setDensity?.(light() ? Math.min(prevDensity, 0.35) : 1);
+      ctx.sky.celebrate?.(light() ? 70 : 160);
+      timers.push(setTimeout(() => ctx.sky.celebrate?.(light() ? 50 : 120), ctx.test ? 60 : 1200));
       gsap.set([title, msg, back], { opacity: 0, y: 16 });
       gsap.set(back, { pointerEvents: 'none' });
       await gsap.timeline({ delay: 0.3 })
@@ -29,6 +32,7 @@ export function createFinaleScene(ctx) {
     },
     leave() {
       timers.forEach(clearTimeout);
+      if (prevDensity != null) ctx.sky.setDensity?.(light() ? Math.min(prevDensity, 0.35) : prevDensity);
       return gsap.to(el, { opacity: 0, duration: 0.6 }).then(() => {});
     },
   };
