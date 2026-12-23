@@ -134,3 +134,43 @@ test('ảnh: trang soạn', async ({ page }, info) => {
   await openEditor(page);
   await page.screenshot({ path: `test-results/shots/${info.project.name}/07-editor.png` });
 });
+
+test.describe('cuộn bằng ngón tay', () => {
+  // Lỗi thật trên điện thoại: thân trang thành khung cuộn rỗng + overscroll-behavior:none
+  // nên cú vuốt bị nuốt, không cuộn xuống được các ô bên dưới.
+  test('thân trang không phải khung cuộn riêng, không chặn chuyển cú vuốt', async ({ page }) => {
+    await openEditor(page);
+    const s = await page.evaluate(() => {
+      const h = getComputedStyle(document.documentElement), b = getComputedStyle(document.body);
+      return { bodyY: b.overflowY, bodyOver: b.overscrollBehaviorY, htmlOver: h.overscrollBehaviorY };
+    });
+    expect(s.bodyY).toBe('visible');
+    expect(s.bodyOver).not.toBe('none');
+    expect(s.htmlOver).not.toBe('none');
+  });
+
+  test('vuốt lên thì trang cuộn xuống, kể cả khi bắt đầu vuốt trên một ô nhập', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'giả lập chạm qua CDP chỉ có ở Chromium');
+    await openEditor(page);
+    await expect(gift(page, 1)).toBeVisible();
+    const cdp = await page.context().newCDPSession(page);
+    const swipe = async (x, y) => {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      for (let i = 1; i <= 15; i++) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - i * 25 }] });
+        await page.waitForTimeout(16);
+      }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.waitForTimeout(500);
+    };
+    await swipe(200, 600);
+    const y1 = await page.evaluate(() => scrollY);
+    expect(y1).toBeGreaterThan(200);
+
+    await page.evaluate(() => scrollTo(0, 1500));
+    const box = await gift(page, 3).boundingBox();
+    const startY = Math.min(650, Math.max(450, box ? box.y + 20 : 600));
+    await swipe(200, startY);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(1700);
+  });
+});

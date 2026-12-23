@@ -1,12 +1,15 @@
 /* Trang soạn: sáng, chữ to, nút lớn, hợp với ngón tay. */
+/* Chỉ trang gốc cuộn. Nếu body cũng là khung cuộn (overflow:auto) mà không có gì để cuộn,
+   cộng với overscroll-behavior:none của base.css, thì cú vuốt bị nuốt và trang đứng im. */
 html, body {
   height: auto;
   min-height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overscroll-behavior: auto;
   background: #fbf5ec;
   color: var(--ink);
 }
+html { overflow-x: hidden; overflow-y: auto; }
+body { overflow: visible; }
 body {
   -webkit-user-select: text;
   user-select: text;
