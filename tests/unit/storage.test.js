@@ -26,6 +26,13 @@ describe('createStore', () => {
     expect(() => s.markOpened(1)).not.toThrow();
     expect(() => s.setSeenIntro()).not.toThrow();
   });
+  it('ghi bị chặn thì ô đã mở vẫn được nhớ trong lần xem đó', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('QuotaExceeded'); });
+    const s = createStore('advent.v1.');
+    s.markOpened(7);
+    expect(s.getOpened()).toContain(7);
+    expect(s.isOpened(7)).toBe(true);
+  });
   it('đọc bị chặn thì không ném lỗi', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('SecurityError'); });
     const s = createStore('advent.v1.');
