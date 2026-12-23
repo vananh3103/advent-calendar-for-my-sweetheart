@@ -437,3 +437,23 @@
 }
 .letter.has-more .letter-more { opacity: .75; animation: moreBob 1.6s ease-in-out infinite; }
 @keyframes moreBob { 50% { transform: translate(-50%, 4px); } }
+
+/* Dự phòng cho trình duyệt chưa hỗ trợ đơn vị container (iOS dưới 16).
+   Trên điện thoại khung trang rộng bằng màn hình, nên 1cqw ≈ 1vw và 1cqh ≈ 1vh.
+   Vùng cây thông thấp hơn màn hình khoảng 92px (thanh trên, dòng ghi công). */
+@supports not (width: 1cqw) {
+  .start-title { font-size: clamp(44px, 13vw, 60px); }
+  .intro-line { font-size: clamp(32px, 9.5vw, 44px); }
+  .env-title { font-size: clamp(34px, 10vw, 46px); }
+  .envelope { width: min(90vw, 400px); }
+  .letter-size { width: min(92vw, calc((100vh - var(--safe-top) - var(--safe-bottom) - 40px) * 2 / 3)); }
+  .letter-greeting { font-size: clamp(25px, 7.6vw, 33px); }
+  .letter-body { font-size: clamp(15px, 4.4vw, 18.5px); }
+  .letter-signature { font-size: clamp(23px, 7vw, 30px); }
+  .tree {
+    --u: min(13.6vw, calc((100vh - var(--safe-top) - var(--safe-bottom) - 92px) * .124));
+    --uh: min(calc(var(--u) * 1.32), calc((100vh - var(--safe-top) - var(--safe-bottom) - 92px - var(--u) * .72) / 7.1));
+  }
+  .gift-note { width: min(88vw, 400px, calc(68vh * var(--aspect))); }
+  .finale-text { font-size: clamp(40px, 12vw, 56px); }
+}
