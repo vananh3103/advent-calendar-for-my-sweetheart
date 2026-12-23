@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { decodeContent, formatEditorExport, normalizeContent } from '../../src/content/codec.js';
@@ -24,5 +24,17 @@ describe('encode-content.mjs', () => {
     const c = decodeContent(readFileSync(out, 'utf8'));
     expect(c.gifts).toEqual(Array(24).fill(''));
     expect(readFileSync(out, 'utf8').length).toBeGreaterThan(10);
+  });
+  it('không có --out thì vẫn đọc đúng file đầu vào và ghi vào public/content.dat', () => {
+    // Chép script và codec sang thư mục tạm để không đụng public/content.dat thật của repo.
+    const root = mkdtempSync(join(tmpdir(), 'advent-tree-'));
+    mkdirSync(join(root, 'scripts')); mkdirSync(join(root, 'src/content'), { recursive: true }); mkdirSync(join(root, 'public'));
+    copyFileSync(script, join(root, 'scripts/encode-content.mjs'));
+    copyFileSync(join(import.meta.dirname, '../../src/content/codec.js'), join(root, 'src/content/codec.js'));
+    const c = normalizeContent({ intro: ['Chào Honey'], gifts: ['Kẹo'], letter: { body: 'Thương' } });
+    const input = join(dir, 'paste-no-out.txt');
+    writeFileSync(input, formatEditorExport(c), 'utf8');
+    execFileSync(process.execPath, [join(root, 'scripts/encode-content.mjs'), input], { encoding: 'utf8' });
+    expect(decodeContent(readFileSync(join(root, 'public/content.dat'), 'utf8'))).toEqual(c);
   });
 });

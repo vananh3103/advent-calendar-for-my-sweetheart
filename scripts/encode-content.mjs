@@ -10,7 +10,7 @@ const args = process.argv.slice(2);
 const outIdx = args.indexOf('--out');
 const out = outIdx >= 0 ? args[outIdx + 1] : join(import.meta.dirname, '../public/content.dat');
 const empty = args.includes('--empty');
-const input = args.find((a, i) => !a.startsWith('--') && i !== outIdx + 1);
+const input = args.find((a, i) => !a.startsWith('--') && !(outIdx >= 0 && i === outIdx + 1));
 
 let content;
 if (empty) {
