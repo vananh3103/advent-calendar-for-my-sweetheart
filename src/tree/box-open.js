@@ -42,7 +42,7 @@ export async function openBox(n, ctx, { host, btn }) {
 
   const hr = host.getBoundingClientRect();
   const br = btn.getBoundingClientRect();
-  gsap.set(fly, { left: br.left - hr.left, top: br.top - hr.top, width: br.width, height: br.height });
+  gsap.set(fly, { left: br.left - hr.left, top: br.top - hr.top, width: br.width, height: br.height, opacity: 1, scale: 1 });
   const numEl = btn.querySelector('.box-num');
   if (numEl) fly.style.setProperty('--u', parseFloat(getComputedStyle(numEl).fontSize) / 0.27 + 'px');
   btn.style.visibility = 'hidden';

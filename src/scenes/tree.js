@@ -51,6 +51,7 @@ export function createTreeScene(ctx) {
     el,
     boxes: boxEls,
     async enter() {
+      ctx.boxBusy = true; // chưa cho mở hộp khi cây còn đang hiện ra
       gsap.set(el, { opacity: 0 });
       const order = [...boxEls].sort((a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft);
       gsap.set(order, { opacity: 0, scale: 0.6 });
@@ -58,6 +59,7 @@ export function createTreeScene(ctx) {
         .to(el, { opacity: 1, duration: 0.6, ease: 'power1.out' })
         .to(order, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)', stagger: 0.035 }, '-=0.2');
       ctx.sky.pause?.();
+      ctx.boxBusy = false;
     },
     leave() {
       ctx.openBox = null;
